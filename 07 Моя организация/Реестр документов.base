@@ -1,0 +1,55 @@
+filters:
+  and:
+    - 'note["тип"] == "экземпляр-документа"'
+    - not:
+        - 'file.inFolder("06 Шаблоны")'
+properties:
+  file.name:
+    displayName: Карточка
+  note.номер:
+    displayName: Номер
+  note.вид_документа:
+    displayName: Вид документа
+  note.стадия:
+    displayName: Стадия
+  note.статус:
+    displayName: Статус для списка
+  note.редакция:
+    displayName: Редакция
+  note.подписей_проверено:
+    displayName: Проверено подписей
+  note.подписей_требуется:
+    displayName: Требуется подписей
+  note.ответственный:
+    displayName: Кто действует
+  note.срок:
+    displayName: Срок
+views:
+  - type: table
+    name: Все документы
+    groupBy:
+      property: note.стадия
+      direction: ASC
+    order:
+      - file.name
+      - note.номер
+      - note.вид_документа
+      - note.статус
+      - note.редакция
+      - note.подписей_проверено
+      - note.подписей_требуется
+      - note.ответственный
+      - note.срок
+  - type: table
+    name: На подписании
+    filters:
+      and:
+        - 'note["стадия"] == "На подписании"'
+    order:
+      - file.name
+      - note.статус
+      - note.ответственный
+      - note.срок
+      - note.редакция
+      - note.подписей_проверено
+      - note.подписей_требуется
