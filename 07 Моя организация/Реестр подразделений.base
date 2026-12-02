@@ -1,0 +1,31 @@
+filters:
+  and:
+    - 'note["тип"] == "подразделение"'
+    - not:
+        - 'file.inFolder("06 Шаблоны")'
+properties:
+  file.name:
+    displayName: Подразделение
+views:
+  - type: table
+    name: По родителю
+    groupBy:
+      property: note.родитель
+      direction: ASC
+    order:
+      - file.name
+      - note.код
+      - note.организация
+      - note.руководящая_должность
+      - note.статус
+  - type: table
+    name: По организации
+    groupBy:
+      property: note.организация
+      direction: ASC
+    order:
+      - file.name
+      - note.код
+      - note.родитель
+      - note.руководящая_должность
+      - note.статус
